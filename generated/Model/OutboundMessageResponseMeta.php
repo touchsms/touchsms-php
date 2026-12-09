@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace TouchSms\ApiClient\Api\Model;
 
-class OutboundMessageResponseMeta extends \ArrayObject
+use TouchSms\ApiClient\Api\Runtime\AdditionalAndPatternProperties;
+use TouchSms\ApiClient\Api\Runtime\AdditionalPropertiesInterface;
+
+class OutboundMessageResponseMeta implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -139,5 +143,10 @@ class OutboundMessageResponseMeta extends \ArrayObject
         $this->country = $country;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['size' => ['size', 'getSize', 'setSize'], 'parts' => ['parts', 'getParts', 'setParts'], 'isUnicode' => ['is_unicode', 'getIsUnicode', 'setIsUnicode'], 'cost' => ['cost', 'getCost', 'setCost'], 'country' => ['country', 'getCountry', 'setCountry']];
     }
 }

@@ -40,8 +40,8 @@ class GetAccount extends \TouchSms\ApiClient\Api\Runtime\Client\BaseEndpoint imp
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos($contentType, 'application/json'))) {
-            return $serializer->deserialize($body, 'TouchSms\\ApiClient\\Api\\Model\\V2AccountGetResponse200', 'json');
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
+            return $serializer->deserialize($body, 'TouchSms\ApiClient\Api\Model\V2AccountGetResponse200', 'json');
         }
     }
 }

@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace TouchSms\ApiClient\Api\Model;
 
-class AccountInformation extends \ArrayObject
+use TouchSms\ApiClient\Api\Runtime\AdditionalAndPatternProperties;
+use TouchSms\ApiClient\Api\Runtime\AdditionalPropertiesInterface;
+
+class AccountInformation implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -139,5 +143,10 @@ class AccountInformation extends \ArrayObject
         $this->settings = $settings;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['id' => ['id', 'getId', 'setId'], 'firstname' => ['firstname', 'getFirstname', 'setFirstname'], 'surname' => ['surname', 'getSurname', 'setSurname'], 'email' => ['email', 'getEmail', 'setEmail'], 'mobile' => ['mobile', 'getMobile', 'setMobile'], 'credits' => ['credits', 'getCredits', 'setCredits'], 'settings' => ['settings', 'getSettings', 'setSettings']];
     }
 }

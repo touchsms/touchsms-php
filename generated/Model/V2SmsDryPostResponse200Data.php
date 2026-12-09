@@ -4,18 +4,22 @@ declare(strict_types=1);
 
 namespace TouchSms\ApiClient\Api\Model;
 
-class V2SmsDryPostResponse200Data extends \ArrayObject
+use TouchSms\ApiClient\Api\Runtime\AdditionalAndPatternProperties;
+use TouchSms\ApiClient\Api\Runtime\AdditionalPropertiesInterface;
+
+class V2SmsDryPostResponse200Data implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
     protected $initialized = [];
     /**
-     * @var OutboundMessageResponse[]|null
+     * @var list<OutboundMessageResponse>|null
      */
     protected $messages;
     /**
-     * @var OutboundMessageError[]|null
+     * @var list<OutboundMessageError>|null
      */
     protected $errors;
 
@@ -25,7 +29,7 @@ class V2SmsDryPostResponse200Data extends \ArrayObject
     }
 
     /**
-     * @return OutboundMessageResponse[]|null
+     * @return list<OutboundMessageResponse>|null
      */
     public function getMessages(): ?array
     {
@@ -33,7 +37,7 @@ class V2SmsDryPostResponse200Data extends \ArrayObject
     }
 
     /**
-     * @param OutboundMessageResponse[]|null $messages
+     * @param list<OutboundMessageResponse>|null $messages
      */
     public function setMessages(?array $messages): self
     {
@@ -44,7 +48,7 @@ class V2SmsDryPostResponse200Data extends \ArrayObject
     }
 
     /**
-     * @return OutboundMessageError[]|null
+     * @return list<OutboundMessageError>|null
      */
     public function getErrors(): ?array
     {
@@ -52,7 +56,7 @@ class V2SmsDryPostResponse200Data extends \ArrayObject
     }
 
     /**
-     * @param OutboundMessageError[]|null $errors
+     * @param list<OutboundMessageError>|null $errors
      */
     public function setErrors(?array $errors): self
     {
@@ -60,5 +64,10 @@ class V2SmsDryPostResponse200Data extends \ArrayObject
         $this->errors = $errors;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['messages' => ['messages', 'getMessages', 'setMessages'], 'errors' => ['errors', 'getErrors', 'setErrors']];
     }
 }

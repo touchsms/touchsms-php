@@ -26,7 +26,7 @@ class SendMessages extends \TouchSms\ApiClient\Api\Runtime\Client\BaseEndpoint i
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
     {
         if ($this->body instanceof \TouchSms\ApiClient\Api\Model\SendMessageBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \TouchSms\ApiClient\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -49,8 +49,8 @@ class SendMessages extends \TouchSms\ApiClient\Api\Runtime\Client\BaseEndpoint i
     {
         $status = $response->getStatusCode();
         $body = (string) $response->getBody();
-        if ((null === $contentType) === false && (200 === $status && false !== mb_strpos($contentType, 'application/json'))) {
-            return $serializer->deserialize($body, 'TouchSms\\ApiClient\\Api\\Model\\V2SmsPostResponse200', 'json');
+        if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/json'))) {
+            return $serializer->deserialize($body, 'TouchSms\ApiClient\Api\Model\V2SmsPostResponse200', 'json');
         }
     }
 }
