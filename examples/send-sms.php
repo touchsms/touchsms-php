@@ -9,11 +9,10 @@ require_once __DIR__ . '/../vendor/autoload.php';
 $client = ClientFactory::create(getenv('ACCESS_TOKEN'), getenv('TOKEN_ID'));
 
 $res = $client->sendMessages((new SendMessageBody())->setMessages([ // Up to 1000 messages supported
-    new OutboundMessage([
-        'to' => '61491578888', // Test number
-        'from' => 'SHARED_NUMBER',
-        'body' => 'Text',
-    ]),
+    (new OutboundMessage())
+        ->setTo('61491578888') // Test number
+        ->setFrom('SHARED_NUMBER')
+        ->setBody('Text'),
 ]));
 
 var_dump($res->getData()->getMessages()[0]); // Successful messages, \TouchSms\ApiClient\Api\Model\OutboundMessageResponse

@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace TouchSms\ApiClient\Api\Model;
 
-class SendMessageBody extends \ArrayObject
+use TouchSms\ApiClient\Api\Runtime\AdditionalAndPatternProperties;
+use TouchSms\ApiClient\Api\Runtime\AdditionalPropertiesInterface;
+
+class SendMessageBody implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
     protected $initialized = [];
     /**
-     * @var OutboundMessage[]|null
+     * @var list<OutboundMessage>|null
      */
     protected $messages;
 
@@ -21,7 +25,7 @@ class SendMessageBody extends \ArrayObject
     }
 
     /**
-     * @return OutboundMessage[]|null
+     * @return list<OutboundMessage>|null
      */
     public function getMessages(): ?array
     {
@@ -29,7 +33,7 @@ class SendMessageBody extends \ArrayObject
     }
 
     /**
-     * @param OutboundMessage[]|null $messages
+     * @param list<OutboundMessage>|null $messages
      */
     public function setMessages(?array $messages): self
     {
@@ -37,5 +41,10 @@ class SendMessageBody extends \ArrayObject
         $this->messages = $messages;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['messages' => ['messages', 'getMessages', 'setMessages']];
     }
 }

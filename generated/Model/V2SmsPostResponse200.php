@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace TouchSms\ApiClient\Api\Model;
 
-class V2SmsPostResponse200 extends \ArrayObject
+use TouchSms\ApiClient\Api\Runtime\AdditionalAndPatternProperties;
+use TouchSms\ApiClient\Api\Runtime\AdditionalPropertiesInterface;
+
+class V2SmsPostResponse200 implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
      * @var array
      */
@@ -31,5 +35,10 @@ class V2SmsPostResponse200 extends \ArrayObject
         $this->data = $data;
 
         return $this;
+    }
+
+    public function definedProperties(): array
+    {
+        return ['data' => ['data', 'getData', 'setData']];
     }
 }
