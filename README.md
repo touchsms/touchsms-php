@@ -31,11 +31,14 @@ $res = $client->getAccount();
 ```php
 $client = ClientFactory::create($_ENV['ACCESS_TOKEN'], $_ENV['TOKEN_ID']);
 
-$res = $client->sendMessages((new SendMessageBody())->setMessages([ // Up to 1000 messages supported
-    (new OutboundMessage())
-        ->setTo('61491578888') // Test number
-        ->setFrom('SHARED_NUMBER')
-        ->setBody('Text'),
+$res = $client->sendMessages(new SendMessageBody([
+    'messages' => [ // Up to 1000 messages supported
+        new OutboundMessage([
+            'to' => '61491578888', // Test number
+            'from' => 'SHARED_NUMBER',
+            'body' => 'Text',
+        ]),
+    ],
 ]));
 
 var_dump($res->getData()->getMessages()); // Successful messages, \TouchSms\ApiClient\Api\Model\OutboundMessageResponse

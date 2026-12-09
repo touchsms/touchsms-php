@@ -8,6 +8,13 @@ trait AdditionalAndPatternProperties
 {
     private array $extraProperties = [];
 
+    public function __construct(iterable $values = [])
+    {
+        foreach ($values as $key => $value) {
+            $this->offsetSet($key, $value);
+        }
+    }
+
     /**
      * @return array<string, array{0: string, 1: string, 2: string}>
      */

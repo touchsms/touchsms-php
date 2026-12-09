@@ -46,5 +46,11 @@
     "allow-plugins": {
       "php-http/discovery": true
     }
+  },
+  "scripts": {
+    "generate": [
+      "jane-openapi generate",
+      "@php bin/patch-generated.php"
+    ]
   }
 }
