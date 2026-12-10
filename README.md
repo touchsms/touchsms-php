@@ -11,6 +11,13 @@ You can explore the `\TouchSms\ApiClient\Api` namespace to see the generated cla
 
 Currently, only a portion of the API has been converted to openAPI, and thus this client. If you would like support for a method, please open an issue and our team will address it.
 
+## Requirements
+
+- PHP 8.1 or later
+- A PSR-18 HTTP client. Laravel already ships with Guzzle, so nothing extra is needed there. Otherwise install one, for example `composer require guzzlehttp/guzzle`.
+
+Tested with Laravel 12 and 13.
+
 ## Installation
 
     composer require touchsms/touchsms
@@ -56,6 +63,27 @@ $message->getMeta()->getCost();
 //etc
 ```
 
+Models can also be built with setters instead of arrays:
+
+```php
+$message = (new OutboundMessage())
+    ->setTo('61491578888')
+    ->setFrom('SHARED_NUMBER')
+    ->setBody('Text');
+```
+
+### Dry send
+
+Takes the same body as `sendMessages` and returns the parts and cost without sending anything.
+
+```php
+$res = $client->sendMessagesDry(new SendMessageBody([
+    'messages' => [
+        // messages
+    ],
+]));
+```
+
 ### View User Details
 
 ```php
@@ -75,3 +103,11 @@ var_dump(
 ## Examples
 
 Examples can be found in `examples` directory.
+
+## Development
+
+The client in `generated/` is built from `resources/touchsms.json`. After changing the spec, regenerate it with:
+
+    composer generate
+
+Do not run `jane-openapi generate` directly, as `composer generate` also applies a patch that lets models be built from arrays.
